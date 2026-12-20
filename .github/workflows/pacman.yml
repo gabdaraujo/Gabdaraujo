@@ -1,19 +1,13 @@
 name: Generate Pac-Man contribution graph
 
 on:
-  # Atualiza a animacao a cada 12 horas (minuto 0)
   schedule:
     - cron: "0 */12 * * *"
-
-  # Permite gerar na hora, pelo botao na aba Actions
   workflow_dispatch:
-
-  # Regenera quando o README do perfil muda
   push:
     branches:
       - main
 
-# Se uma geracao comecar enquanto outra roda, cancela a antiga
 concurrency:
   group: pacman-contribution-graph
   cancel-in-progress: true
@@ -23,18 +17,13 @@ jobs:
     name: Generate and publish SVG
     runs-on: ubuntu-latest
     timeout-minutes: 5
-
-    # Permissao minima: so escrever no repositorio (branch output)
     permissions:
       contents: write
-
     steps:
       - name: Generate Pac-Man SVG from contribution graph
         uses: abozanona/pacman-contribution-graph@main
         with:
-          # Automatico: funciona mesmo se o usuario mudar de novo
           github_user_name: ${{ github.repository_owner }}
-
       - name: Publish SVG to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
